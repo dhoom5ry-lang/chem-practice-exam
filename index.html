@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار الكيمياء التدريبي</title>
+<meta name="claude:search" content="Arabic chemistry practice exam with 50 multiple-choice questions, four options each, a 60 minute timer and a progress bar. Shows the score in a ring, then each mistake with the reason, and lets the person retry only the wrong ones. Teal and indigo header, white question cards. Quiz, mock test.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fd,#0f1222);--card:light-dark(#fff,#191d33);--ink:light-dark(#1a2036,#edf0ff);--mut:light-dark(#5d6479,#a7aec8);--line:light-dark(#dfe2ec,#343a58);--teal:light-dark(#0f8f80,#3fd3bf);--tint:light-dark(#dff7f2,#143a3b);--ind:light-dark(#4f46e5,#8f8aff);--ok:light-dark(#15784a,#6be0a4);--okb:light-dark(#dcfae8,#123c2a);--no:light-dark(#b91c2e,#ff97a1);--nob:light-dark(#ffe1e4,#46202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+html{scroll-padding-top:104px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;border-radius:14px}
+button:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+h1,h2,p{margin:0}svg{flex:none}
+.hero{background:linear-gradient(100deg,#4b5fc0,#2f8fae 55%,#2fb39a);color:#fff;text-align:center;padding:44px 16px 74px;border-radius:0 0 50% 50%/0 0 44px 44px}
+.hero h1{font-size:32px;line-height:1.3;font-weight:700}
+.hero ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 0;padding:0}
+.hero li{background:#0f1b4a55;border-radius:99px;padding:5px 16px;font-weight:600}
+.box{background:var(--card);border-radius:24px;max-width:720px;margin:-40px auto 24px;width:calc(100% - 32px);padding:32px 22px;text-align:center;box-shadow:0 10px 30px #1a20361a}
+.box h2{font-size:24px;margin-bottom:8px}
+.main{background:#4f46e5;color:#fff;font-weight:700;font-size:18px;width:100%;margin-top:18px;min-height:56px}
+.alt{background:none;border:1px dashed var(--ind);color:var(--ind);font-weight:600;width:100%;margin-top:10px}
+.bar{position:sticky;top:0;z-index:2;background:var(--card);box-shadow:0 2px 14px #1a203614;padding:10px 16px}
+.bar>div{max-width:760px;margin:auto}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.r span:last-child{display:flex;gap:12px;align-items:center;color:var(--ind);font-weight:700;font-size:18px}
+#tm{background:#141a33;color:#fff;border-radius:10px;padding:3px 12px;font-size:16px;font-variant-numeric:tabular-nums}
+#tm.low{background:#b91c2e}
+.pg{height:7px;border-radius:9px;background:var(--line);margin:8px 0 4px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:linear-gradient(270deg,#2fb39a,#4f46e5);transition:width .25s}
+.s{font-size:14px;color:var(--mut);display:flex;justify-content:space-between}
+#qs,#rv{max-width:760px;margin:auto;padding:18px 16px 0;display:grid;gap:18px}
+.c{position:relative;background:var(--card);border-radius:18px;padding:18px 24px 20px 18px;box-shadow:0 3px 14px #1a203612}
+.c::before{content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:4px;border-radius:4px;background:#17a794}
+.c header{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.c header b{background:#0f8f80;color:#fff;border-radius:11px;min-width:40px;height:40px;display:grid;place-items:center;font-size:17px}
+.k{font-size:14px;border-radius:99px;padding:2px 12px;background:var(--tint);color:var(--teal);font-weight:600}
+.g{background:var(--bg);color:var(--mut);font-weight:500}
+.t{font-size:18px;font-weight:600;margin-bottom:14px}
+.eq{display:block;text-align:center;font-size:20px;background:var(--bg);border-radius:12px;padding:8px;margin-top:10px}
+.o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.o button,.o div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:600;min-height:92px;line-height:1.5}
+.o i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--teal);display:grid;place-items:center;font-weight:700}
+.o [aria-checked=true]{border-color:#17a794;background:var(--tint)}.o [aria-checked=true] i{background:#0f8f80;color:#fff}
+.o .y{border-color:var(--ok);background:var(--okb);color:var(--ok)}.o .n{border-color:var(--no);background:var(--nob);color:var(--no)}
+.w{margin-top:12px;background:var(--okb);color:var(--ok);border-radius:12px;padding:10px 14px;font-weight:500}
+.end{max-width:760px;margin:auto;padding:8px 16px 40px}#ms{color:var(--no);font-weight:600;margin-top:12px;text-align:center}
+.star{width:84px;height:84px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.ring{position:relative;width:170px;margin:16px auto 12px}.ring p{position:absolute;inset:0;display:grid;place-content:center;font-size:18px;color:var(--mut)}.ring b{font-size:38px;color:var(--ink)}
+#pc{display:inline-block;background:var(--okb);color:var(--ok);font-weight:700;border-radius:99px;padding:3px 20px}
+.lock{width:84px;height:84px;border-radius:50%;background:light-dark(#eef0ff,#262b4d);color:var(--ind);display:grid;place-items:center;margin:0 auto 14px}
+.lock.warn{background:var(--nob);color:var(--no)}
+.box p.sm{font-size:14px;color:var(--mut);margin-top:12px}
+.acct{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:16px;padding:10px 14px;margin-bottom:20px;text-align:start}
+.acct .av{width:46px;height:46px;border-radius:50%;background:#4f46e5;color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.acct b{display:block;line-height:1.4}.acct small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere;text-align:start}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.acts .alt{margin:0}
+.code{font-size:13px;color:var(--mut);margin-top:8px}
+.who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center;color:var(--mut);font-size:14px;margin-top:16px}
+.who bdi{overflow-wrap:anywhere}.who button{min-height:40px;background:none;color:var(--ind);font-weight:600;padding:0 6px;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/vendor/msal-browser.min.js"></script>
+<script src="/config.js"></script>
+</head><body>
+<section id="a"><div class="hero"><h1>اختبار الكيمياء التدريبي</h1><p>للتدريب والمراجعة فقط، وليس اختبارًا رسميًا</p><ul><li>50 سؤالًا</li><li>50 درجة</li><li>60 دقيقة</li></ul></div>
+<div class="box" id="login" hidden><div class="lock"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2>تسجيل الدخول مطلوب</h2><p>سجّل دخولك بحساب مايكروسوفت، سواء حساب المدرسة أو العمل أو حسابك الشخصي، عشان تنحفظ إجاباتك ودرجتك لحسابك على هذا الجهاز.</p><button class="main" id="li">المتابعة بحساب مايكروسوفت</button><p class="sm" id="lh">كلمة المرور تكتبها في صفحة مايكروسوفت الرسمية فقط، وهذا الموقع ما يشوفها ولا يحفظها.</p><p class="sm" id="cfg" hidden>الدخول بحساب مايكروسوفت ما تفعّل في هذا الرابط للحين.</p><button class="alt" id="g1" hidden>المتابعة بدون تسجيل</button></div>
+<div class="box" id="err" hidden><div class="lock warn"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg></div><h2 id="et"></h2><p id="em"></p><p class="code" id="ec"></p><button class="main" id="g2">المتابعة بدون تسجيل</button><button class="alt" id="rt">جرّب بحساب آخر</button></div>
+<div class="box" id="ready" hidden><div class="acct" id="acct" hidden><span class="av" id="av"></span><div><b id="an"></b><small><bdi id="ae" dir="ltr"></bdi></small></div></div><h2>جاهز؟</h2><p>كل سؤال له أربع خيارات. تقدر تغيّر جوابك قبل التسليم، وإجاباتك تنحفظ لو طلعت من الصفحة.</p><p class="sm">هذا اختبار تدريبي للمراجعة فقط، وليس اختبارًا رسميًا.</p><button class="main" id="st">ابدأ الاختبار</button><div class="acts" id="acts" hidden><button class="alt" data-a="sw">تسجيل الدخول بحساب آخر</button><button class="alt" data-a="lo">تسجيل الخروج</button></div><div class="who" id="gl" hidden><span>أنت تختبر بدون تسجيل، وإجاباتك تنحفظ على هذا الجهاز.</span><button data-a="in">سجّل الدخول</button></div></div></section>
+<section id="b" hidden><div class="bar"><div><div class="r"><span id="dn"></span><span><span id="tm"></span><span id="pr"></span></span></div><div class="pg"><i id="pi"></i></div><div class="s"><span id="un"></span><span id="tt"></span></div></div></div>
+<div id="qs"></div><div class="end"><p id="ms" role="status"></p><button class="main" id="sb">تسليم الاختبار</button><div class="who"></div></div></section>
+<section id="d" hidden><div class="hero"><h1>تم تسليم الاختبار</h1><p>هذا اختبار تدريبي</p></div>
+<div class="box"><div class="star"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.8 6.2.9-4.500 4.400 1.100 6.300L12 17.400 6.400 20.400l1.100-6.300L3 9.700l6.200-.9z"/></svg></div><h2 id="gr"></h2>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="53" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="rg" cx="60" cy="60" r="53" fill="none" stroke="#2f9e6b" stroke-width="9" pathLength="100" transform="rotate(-90 60 60)"/></svg><p><span dir="ltr" id="sc"></span></p></div><span id="pc"></span>
+<button class="main" id="rw">أعد الأسئلة اللي غلطت فيها</button><button class="alt" id="ra">أعد الاختبار كامل</button></div>
+<div id="rv"></div><div class="end"><div class="who"></div></div></section>
+<script>{
+// [السؤال، الخيارات (الأول هو الصحيح)، السبب، معادلة]
+const Q=[
+['غاز الأوزون O₃ يوجد في الهواء ضمن طبقة تسمى:',['الستراتوسفير','التروبوسفير','الميزوسفير','الثيرموسفير'],'الأوزون يتركز في الستراتوسفير.'],
+['أي التالي يعد الأكثر خطورة على الغلاف الجوي؟',['الكلوروفلوروكربون','النيتروجين','أول أكسيد الكربون','ثاني أكسيد الكربون'],'الكلوروفلوروكربون يدمّر طبقة الأوزون.'],
+['تمكن من قياس كمية الأوزون:',['دوبسون','رذرفورد','كروكس','مليكان'],'دوبسون للأوزون، ورذرفورد للنواة.'],
+['الأشعة الضارة التي تمتصها طبقة الأوزون هي:',['فوق البنفسجية','الأشعة السينية','تحت الحمراء','الضوء المرئي'],'الأوزون يحمينا من فوق البنفسجية.'],
+['أي الخطوات الآتية تبدأ بها الدراسة العلمية؟',['الملاحظة','الفرضية','الاستنتاج','نشر النتائج'],'نلاحظ أولًا، ثم نفترض، ثم نجرّب.'],
+['لكي نثبت الفرضية نحتاج إلى:',['التجريب','الملاحظة','التحليل','الاستنتاج'],'التجربة هي اللي تختبر الفرضية.'],
+['تفسير قابل للاختبار:',['الفرضية','النظرية','القانون العلمي','المبدأ'],'هذا تعريف الفرضية.'],
+['أي التالي ليس من قواعد السلامة في المختبر؟',['لبس العدسات اللاصقة','لبس المعطف','لبس القفازات','لبس نظارات الأمان'],'العدسات ممنوعة لأن المواد قد تنحبس تحتها.'],
+['أي التالي يمثل مقياسًا لكمية المادة فقط؟',['الكتلة','الحجم','الكثافة','الوزن'],'الوزن يتأثر بالجاذبية، والكتلة لا.'],
+['بحث يجرى لحل مشكلة محددة:',['البحث التطبيقي','البحث النظري','البحث الفلسفي','البحث الوصفي'],'التطبيقي يحل مشكلة، والنظري للمعرفة.'],
+['أي الآتي يعد تغيرًا كيميائيًا؟',['تحلل','انصهار','تكثف','تبلور'],'التحلل ينتج مواد جديدة، والباقي فيزيائي.'],
+['أي الآتي لا يُعد مادة؟',['الضوء','الهواء','الورق','التراب'],'الضوء ليس له كتلة ولا يشغل حيزًا.'],
+['ما التغير الذي يحدث في تركيب المادة وخواصها ويؤدي إلى تكوين مواد جديدة؟',['التغير الكيميائي','التغير الفيزيائي','الخاصية الفيزيائية','تغير الحالة'],'مواد جديدة = تغير كيميائي.'],
+['أي التالي يعد من التغيرات الكيميائية؟',['احتراق ورقة','كسر لوح زجاجي','صقل الألماس','ذوبان الجليد'],'الورقة صارت رمادًا، وهو مادة جديدة.'],
+['أي مما يأتي تغير كيميائي؟',['الاحتراق','الانصهار','التكثف','التبخر'],'الباقي تغيرات في الحالة فقط.'],
+['عند مزج مادتين نقيتين دون أن تفقد خواصها يتكون:',['المخلوط','العنصر','المركب','الذرة'],'في المخلوط كل مادة تحتفظ بخواصها.'],
+['الملح مع الماء النقي عبارة عن:',['مخلوط','مركب','عنصر','معلق'],'مخلوط متجانس، ونقدر نفصله بالتبخير.'],
+['يتم فصل مخلوط مكون من ماء ورمل بواسطة:',['الترشيح','التسامي','التقطير','التبلور'],'الرمل لا يذوب، فتحجزه ورقة الترشيح.'],
+['مادة تحوي تركيبًا محددًا وتتكون من عدة عناصر:',['المركب','المخلوط المتجانس','المخلوط غير المتجانس','النظير'],'التركيب الثابت يميّز المركب عن المخلوط.'],
+['يعد ملح الطعام:',['مركبًا','عنصرًا','محلولًا','مخلوطًا'],'NaCl مركب من الصوديوم والكلور.'],
+['مادة كتلتها 18 g نقلناها من مكانها وبقيت كتلتها 18 g، هذا يمثل قانون:',['حفظ الكتلة','النسب المتضاعفة','حفظ الشحنة','حفظ الطاقة'],'الكتلة لم تتغير.'],
+['أصغر جزء من العنصر ويحمل خواصه:',['الذرة','الإلكترون','البروتون','النيوترون'],'الجسيمات الأصغر لا تحمل خواص العنصر.'],
+['جسيمات سالبة تدور حول النواة:',['الإلكترونات','البروتونات','النيوترونات','الفوتونات'],'البروتونات موجبة، والنيوترونات متعادلة.'],
+['في تجربة رذرفورد استنتج أن شحنة النواة:',['موجبة','سالبة','متعادلة','متغيرة'],'أشعة ألفا الموجبة ارتدت عنها، والمتشابه يتنافر.'],
+['تتركز معظم كتلة الذرة في:',['النواة','الفراغ المحيط بالنواة','البروتونات فقط','النيوترونات فقط'],'النواة تجمع البروتونات والنيوترونات معًا.'],
+['الأشعة المستخدمة في تجربة رذرفورد:',['ألفا','جاما','بيتا','الأشعة السينية'],'وجّه ألفا على صفيحة ذهب.'],
+['تختلف النظائر في:',['عدد النيوترونات','عدد البروتونات','العدد الذري','عدد النيوترونات والبروتونات'],'البروتونات ثابتة للعنصر نفسه.'],
+['عنصر عدده الكتلي 23 وعدد البروتونات فيه 10، فكم عدد النيوترونات؟',['13','10','23','33'],'23 − 10 = 13'],
+['عدد البروتونات في النواة هو العدد:',['الذري','الكتلي','الكتلي مطروحًا منه الذري','الذري مطروحًا منه الكتلي'],'العدد الذري = عدد البروتونات.'],
+['جسيمات لها شحنة موجبة تقذف من المواد المشعة:',['ألفا','أشعة x','جاما','بيتا'],'ألفا موجبة، بيتا سالبة، جاما بلا شحنة.'],
+['العملية التي يُعاد فيها ترتيب ذرات مادة أو أكثر لإنتاج مواد جديدة تُسمى:',['التفاعل الكيميائي','الاتزان الكيميائي','سرعة التفاعل','عملية الذوبان'],'إعادة ترتيب الذرات = تفاعل كيميائي.'],
+['المعادلات الكيميائية الموزونة تحقق قانون:',['حفظ الكتلة','حفظ الطاقة','حفظ الشحنة','النسب المتضاعفة'],'عدد الذرات متساوٍ في الطرفين.'],
+['عند تفاعل 20 g من المادة x مع المادة y نتج 30 g من xy، فما كتلة y المتفاعلة بالجرام؟',['10','20','30','40'],'30 − 20 = 10'],
+['أي التالي يمثل معامل الهيدروجين x في المعادلة؟',['3','1','2','6'],'الناتج فيه 6 ذرات H، و 6 ÷ 2 = 3','N₂ + xH₂ → 2NH₃'],
+['نوع التفاعل الذي ينتج عنه مادة واحدة:',['تكوين','تفكك','إحلال بسيط','إحلال مزدوج'],'ناتج واحد = تكوين.'],
+['تفاعل كيميائي من مادة واحدة ينتج عنه مادتان أو أكثر هو تفاعل:',['تفكك','تكوين','احتراق','إحلال'],'متفاعل واحد = تفكك.'],
+['ما نوع التفاعل في المعادلة؟',['تكوين','تفكك','احتراق','إحلال'],'مادتان أعطتا ناتجًا واحدًا.','2Na + Cl₂ → 2NaCl'],
+['ما نوع التفاعل في المعادلة التالية؟',['تفكك','احتراق','تكوين','إحلال'],'مادة واحدة انقسمت إلى مادتين.','CaCO₃ → CaO + CO₂'],
+['ما نوع التفاعل التالي؟',['إحلال مزدوج','إحلال بسيط','تفكك','تكوين'],'المركبان تبادلا X و Y.','AX + BY → AY + BX'],
+['قيمة ثابت أفوجادرو:',['6.02 × 10²³','6.03 × 10²³','6.02 × 10²²','6.03 × 10²²'],'6.02 × 10²³ جسيم في المول الواحد.'],
+['احسب الكتلة بالجرام لعنصر K إذا كان عدد مولاته 2 mol وكتلته المولية 39 g/mol:',['78','19.5','39','87'],'2 × 39 = 78'],
+['كم عدد مولات 66 g من CO₂؟ علمًا بأن C = 12 و O = 16',['1.5 mol','1.25 mol','2.9 mol','3.9 mol'],'الكتلة المولية 44، و 66 ÷ 44 = 1.5'],
+['إذا كان 1 mol من الألمنيوم يحوي 17 g، فكم مولًا يحوي 34 g؟',['2 mol','0.5 mol','2.5 mol','3 mol'],'34 ÷ 17 = 2 (الرقم 17 مثل ما هو في ورقتك)'],
+['احسب الكتلة بالجرام لعنصر Zn إذا كان عدد مولاته 2 mol وكتلته المولية 65.4 g/mol:',['130.8','65.4','32.7','67.4'],'2 × 65.4 = 130.8'],
+['مادة كتلتها 75 g وكتلتها المولية 150 g/mol، فإن عدد مولاتها:',['0.5 mol','4 mol','2 mol','0.25 mol'],'75 ÷ 150 = 0.5'],
+['عدد مولات 21 g من الليثيوم، علمًا بأن كتلته المولية 7 g/mol:',['3','0.33','7','147'],'21 ÷ 7 = 3'],
+['الصيغة الأولية للمركب C₂H₄:',['CH₂','CH','C₂H','CH₄'],'نقسم 2 و4 على 2.'],
+['المادة التي تُستهلك كليًا في التفاعل وتحدد كمية المادة الناتجة:',['المادة المحددة للتفاعل','المادة الفائضة','المادة المترددة','المادة المحفزة'],'تخلص أولًا فتوقف التفاعل.'],
+['مادة متفاعلة تبقى بعد توقف التفاعل:',['المادة الفائضة','المادة المحددة للتفاعل','المادة الناتجة','المادة المستهلكة'],'بقي منها لأن المحددة خلصت قبلها.'],
+['إذا حصلنا على 20 g من AgCl وكانت نسبة المردود المئوية 50%، فإن المردود النظري يساوي:',['40 g','10 g','20 g','50 g'],'20 ÷ 0.5 = 40']
+];
+const $=i=>document.getElementById(i),MIN=60,AB='أبجد';let KEY='chemExam1:guest';
+const M=s=>s.replace(/[\dA-Za-z₀-₉¹²³.]+(\s*[+×÷=−→]\s*[\dA-Za-z₀-₉¹²³.]+)+|\d[\d.]* (g\/mol|mol|g)(?![A-Za-z])/g,'<bdi dir="ltr">$&</bdi>');
+const save=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}};
+let S=null,tick=0,warned=false;
+const view=v=>['a','b','d'].forEach(x=>$(x).hidden=x!==v);
+const mix=()=>{const a=[0,1,2,3];for(let i=3;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const head=(n,chips)=>`<header><b>${n+1}</b><span class="k">اختيار من متعدد</span>${chips}</header>`;
+const body=q=>`<div class="t">${M(q[0])}${q[3]?`<bdi class="eq" dir="ltr">${q[3]}</bdi>`:''}</div>`;
+const start=ids=>{S={ids,ord:ids.map(mix),ans:ids.map(()=>-1),end:Date.now()+MIN*6e4,done:false};save();quiz();scrollTo(0,0)};
+const stat=()=>{const n=S.ids.length,k=S.ans.filter(x=>x>=0).length,p=Math.round(k/n*100);$('dn').textContent=`${k} من ${n} أسئلة مكتملة`;$('pr').textContent=p+'%';$('pi').style.width=p+'%';$('un').textContent=`غير مجاب: ${n-k}`;$('tt').textContent=`الدرجة الكلية: ${n}`};
+const clock=()=>{const l=Math.max(0,Math.ceil((S.end-Date.now())/1000));$('tm').textContent=`${String(Math.floor(l/60)).padStart(2,0)}:${String(l%60).padStart(2,0)}`;$('tm').className=l<300?'low':'';if(!l)finish()};
+const quiz=()=>{view('b');warned=false;$('ms').textContent='';
+$('qs').innerHTML=S.ids.map((id,i)=>`<article class="c" id="q${i}">${head(i,`<span class="k g">${S.ans[i]<0?'بانتظار الإجابة':'تمت الإجابة'}</span><span class="k g">درجة واحدة</span>`)}${body(Q[id])}<div class="o" role="radiogroup">${S.ord[i].map((o,j)=>`<button role="radio" data-i="${i}" data-o="${o}" aria-checked="${S.ans[i]===o}"><i>${AB[j]}</i><span>${M(Q[id][1][o])}</span></button>`).join('')}</div></article>`).join('');
+stat();clearInterval(tick);tick=setInterval(clock,1000);clock()};
+const finish=()=>{clearInterval(tick);S.done=true;save();result();scrollTo(0,0)};
+const result=()=>{view('d');const n=S.ids.length,bad=S.ids.map((_,i)=>i).filter(i=>S.ans[i]!==0),ok=n-bad.length,p=Math.round(ok/n*100);
+$('gr').textContent=p>=90?'ممتاز! أحسنت':p>=70?'جيد جدًا، باقي القليل':'راجع أخطاءك وأعد المحاولة';
+$('sc').innerHTML=`<b>${ok}</b> / ${n}`;$('pc').textContent=p+'%';$('rg').setAttribute('stroke-dasharray',`${p} 100`);$('rg').style.opacity=p?1:0;$('rw').hidden=!bad.length;
+$('rv').innerHTML=bad.map(i=>{const q=Q[S.ids[i]];return`<article class="c">${head(i,`<span class="k g">${S.ans[i]<0?'ما جاوبت عليه':'إجابة خاطئة'}</span>`)}${body(q)}<div class="o">${S.ord[i].map((o,j)=>`<div class="${o===0?'y':o===S.ans[i]?'n':''}"><i>${AB[j]}</i><span>${M(q[1][o])}</span></div>`).join('')}</div><p class="w">${M(q[2])}</p></article>`}).join('')};
+$('qs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;S.ans[i]=+b.dataset.o;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-checked',x===b));$('q'+i).querySelector('.g').textContent='تمت الإجابة';save();stat()};
+$('sb').onclick=()=>{const l=S.ans.filter(x=>x<0).length;if(l&&!warned){warned=true;$('ms').textContent=`باقي ${l} بدون إجابة. اضغط تسليم مرة ثانية إذا متأكد.`;return}finish()};
+const all=()=>Q.map((_,i)=>i);
+$('st').onclick=()=>start(all());$('ra').onclick=()=>start(all());
+$('rw').onclick=()=>start(S.ids.filter((_,i)=>S.ans[i]!==0));
+// ===== تسجيل الدخول بحساب مايكروسوفت (MSAL.js، Authorization Code + PKCE، بدون Client Secret) =====
+const CFG=window.EXAM_AUTH||{},SCOPES=['openid','profile','email','User.Read'],GUEST='chemExamGuest';
+const ID_OK=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(CFG.clientId||'');
+let pca=null,me=null;
+const card=v=>['login','err','ready'].forEach(x=>$(x).hidden=x!==v);
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paint=()=>{
+  $('acct').hidden=$('acts').hidden=!me;$('gl').hidden=!!me;
+  if(me){$('an').textContent=me.name||me.email;$('ae').textContent=me.email;$('av').textContent=(me.name||me.email||'?').trim().charAt(0).toUpperCase()}
+  const h=me?`<span>${esc(me.name)}</span><bdi dir="ltr">${esc(me.email)}</bdi><button data-a="sw">حساب آخر</button><button data-a="lo">تسجيل الخروج</button>`
+           :`<span>بدون تسجيل</span><button data-a="in">سجّل الدخول</button>`;
+  document.querySelectorAll('.end .who').forEach(x=>x.innerHTML=h)};
+// يفتح إجابات الحساب ودرجته (كل حساب له مفتاحه على هذا الجهاز)
+const open=key=>{clearInterval(tick);KEY=key;S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  paint();if(S&&S.ids){S.done?result():quiz()}else{view('a');card('ready')}};
+const asGuest=()=>{try{sessionStorage.setItem(GUEST,'1')}catch(e){}me=null;open('chemExam1:guest');scrollTo(0,0)};
+const toLogin=()=>{try{sessionStorage.removeItem(GUEST)}catch(e){}clearInterval(tick);me=null;view('a');card('login');scrollTo(0,0)};
+const why=e=>{const s=`${e&&e.errorCode||''} ${e&&(e.errorMessage||e.message)||''}`,l=s.toLowerCase(),c=(s.match(/AADSTS\d+/)||[])[0]||(e&&e.errorCode)||'';
+  if(/user_cancelled|aadsts65004/.test(l))return['ما اكتمل تسجيل الدخول','رجعت من صفحة مايكروسوفت قبل ما يكتمل الدخول. تقدر تحاول مرة ثانية، أو تكمل بدون تسجيل.',c];
+  if(/aadsts50011|aadsts700016|aadsts700054|aadsts50194|aadsts50020|aadsts9002326|aadsts900144|aadsts7000218|unauthorized_client|invalid_client|invalid_request/.test(l))
+    return['إعداد الدخول يحتاج تعديل','فيه إعداد ناقص في تسجيل التطبيق عند مايكروسوفت، فما قدرنا نكمل الدخول. تقدر تكمل الاختبار بدون تسجيل الحين.',c];
+  if(/aadsts65001|aadsts90094|aadsts90095|aadsts90099|aadsts50105|aadsts53000|aadsts53001|aadsts53003|aadsts50177|aadsts500571|aadsts7000112|aadsts50097|aadsts530003|consent_required|access_denied/.test(l))
+    return['مدرستك أو جهتك ما سمحت بالدخول','حسابك يتبع مدرسة أو جهة عمل، وهي رفضت الدخول لهذا الاختبار التدريبي أو تحتاج موافقة المسؤول عندها. هذا من إعدادات حساب المدرسة، مو خطأ منك. تقدر تكمل الاختبار بدون تسجيل، وإجاباتك تنحفظ على هذا الجهاز.',c];
+  return['ما اكتمل تسجيل الدخول','صار خطأ أثناء الدخول بحساب مايكروسوفت. جرّب مرة ثانية، أو كمل بدون تسجيل.',c]};
+const fail=e=>{if(e&&e.errorCode==='interaction_in_progress')return;const[t,m,c]=why(e);clearInterval(tick);view('a');card('err');$('et').textContent=t;$('em').textContent=m;$('ec').textContent=c?`رمز الخطأ: ${c}`:'';scrollTo(0,0)};
+const signIn=()=>{if(!pca)return;pca.loginRedirect({scopes:SCOPES,prompt:'select_account',redirectUri:CFG.redirectUri}).catch(fail)};
+const signOut=()=>{if(!pca)return;try{sessionStorage.removeItem(GUEST)}catch(e){}
+  pca.logoutRedirect({account:pca.getActiveAccount(),postLogoutRedirectUri:CFG.redirectUri}).catch(fail)};
+const hello=async a=>{pca.setActiveAccount(a);const c=a.idTokenClaims||{};
+  me={name:a.name||c.name||'',email:c.email||a.username||c.preferred_username||''};open('chemExam1:'+a.homeAccountId);
+  // الاسم والإيميل من Microsoft Graph بصلاحية User.Read
+  try{const t=await pca.acquireTokenSilent({scopes:['User.Read'],account:a});
+    const r=await fetch('https://graph.microsoft.com/v1.0/me?$select=displayName,mail,userPrincipalName',{headers:{Authorization:'Bearer '+t.accessToken}});
+    if(r.ok){const g=await r.json();me.name=g.displayName||me.name;me.email=g.mail||me.email||g.userPrincipalName||'';paint()}}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='sw'||a==='in'){if(a==='in')toLogin();signIn()}else if(a==='lo')signOut()});
+$('li').onclick=signIn;$('rt').onclick=signIn;$('g1').onclick=$('g2').onclick=asGuest;
+(async()=>{
+  if(!ID_OK||!window.msal){$('li').disabled=true;$('li').style.opacity=.5;$('lh').hidden=true;$('cfg').hidden=false;$('g1').hidden=false;
+    let g=null;try{g=sessionStorage.getItem(GUEST)}catch(e){}g?asGuest():(view('a'),card('login'));return}
+  CFG.redirectUri=CFG.redirectUri||location.origin+'/';
+  try{pca=new msal.PublicClientApplication({auth:{clientId:CFG.clientId,authority:'https://login.microsoftonline.com/common',redirectUri:CFG.redirectUri,postLogoutRedirectUri:CFG.redirectUri},cache:{cacheLocation:'localStorage'},system:{allowPlatformBroker:false}});
+    await pca.initialize();const r=await pca.handleRedirectPromise();if(r&&r.account){try{sessionStorage.removeItem(GUEST)}catch(e){}pca.setActiveAccount(r.account)}}
+  catch(e){fail(e);return}
+  const a=pca.getActiveAccount()||pca.getAllAccounts()[0];let g=null;try{g=sessionStorage.getItem(GUEST)}catch(e){}
+  if(a)hello(a);else if(g)asGuest();else{view('a');card('login')}
+})();
+}</script></body></html>
